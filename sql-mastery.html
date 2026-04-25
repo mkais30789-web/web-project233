@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Mastery — From Zero to Data Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a;
+  --surface: #111827;
+  --surface2: #1a2235;
+  --border: rgba(99,179,237,0.15);
+  --accent: #63b3ed;
+  --accent2: #4fd1c5;
+  --accent3: #f6ad55;
+  --text: #e2e8f0;
+  --muted: #718096;
+  --code-bg: #0d1117;
+  --green: #68d391;
+  --red: #fc8181;
+  --purple: #b794f4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Sora',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,14,26,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:60px;
+}
+.nav-logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:16px;font-weight:700;
+  color:var(--accent);
+  display:flex;align-items:center;gap:8px;
+}
+.nav-logo::before{content:'>';color:var(--accent3)}
+.nav-links{display:flex;gap:4px}
+.nav-links a{
+  color:var(--muted);font-size:13px;
+  padding:6px 14px;border-radius:6px;
+  text-decoration:none;
+  transition:all 0.2s;
+  border:1px solid transparent;
+}
+.nav-links a:hover,.nav-links a.active{
+  color:var(--accent);
+  background:rgba(99,179,237,0.08);
+  border-color:var(--border);
+}
+.nav-cta{
+  background:var(--accent);color:#0a0e1a;
+  font-size:13px;font-weight:600;
+  padding:8px 18px;border-radius:6px;
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.nav-cta:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* HERO */
+.hero{
+  padding:80px 32px 60px;
+  max-width:900px;margin:0 auto;
+  text-align:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(99,179,237,0.1);
+  border:1px solid rgba(99,179,237,0.3);
+  color:var(--accent);font-size:12px;font-weight:500;
+  padding:5px 14px;border-radius:20px;
+  margin-bottom:24px;
+  font-family:'JetBrains Mono',monospace;
+}
+.hero h1{
+  font-size:clamp(32px,5vw,52px);
+  font-weight:700;line-height:1.15;
+  margin-bottom:16px;
+}
+.hero h1 span{color:var(--accent)}
+.hero h1 .ar{
+  display:block;
+  font-size:clamp(18px,3vw,28px);
+  font-weight:300;color:var(--muted);
+  margin-top:8px;direction:rtl;
+}
+.hero-desc{
+  color:var(--muted);font-size:15px;
+  max-width:560px;margin:0 auto 32px;
+}
+.hero-desc .ar{direction:rtl;display:block;margin-top:4px;font-size:14px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  background:var(--accent);color:#0a0e1a;
+  font-size:14px;font-weight:600;
+  padding:12px 28px;border-radius:8px;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-secondary{
+  background:transparent;color:var(--text);
+  font-size:14px;font-weight:500;
+  padding:12px 28px;border-radius:8px;
+  text-decoration:none;border:1px solid var(--border);cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+/* STATS */
+.stats{
+  display:flex;justify-content:center;gap:48px;
+  padding:32px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin:0 32px;
+  flex-wrap:wrap;
+}
+.stat{text-align:center}
+.stat-num{font-size:28px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-label .ar{direction:rtl;display:block}
+
+/* LESSONS GRID */
+.section{padding:60px 32px;max-width:1100px;margin:0 auto}
+.section-header{margin-bottom:36px}
+.section-header h2{
+  font-size:22px;font-weight:600;
+  display:flex;align-items:center;gap:10px;
+}
+.section-header h2::before{
+  content:'//';
+  font-family:'JetBrains Mono',monospace;
+  color:var(--accent);font-size:16px;
+}
+.section-header p{color:var(--muted);font-size:14px;margin-top:6px}
+.section-header p .ar{direction:rtl;display:block;margin-top:2px}
+
+.lessons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.lesson-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:24px;
+  text-decoration:none;
+  display:block;
+  transition:all 0.25s;
+  position:relative;
+  overflow:hidden;
+}
+.lesson-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--accent);opacity:0;transition:opacity 0.2s;
+}
+.lesson-card:hover{
+  border-color:rgba(99,179,237,0.4);
+  transform:translateY(-3px);
+  background:var(--surface2);
+}
+.lesson-card:hover::before{opacity:1}
+.card-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--accent3);
+  margin-bottom:10px;font-weight:500;
+}
+.card-title{font-size:15px;font-weight:600;margin-bottom:4px;color:var(--text)}
+.card-title-ar{font-size:13px;color:var(--muted);direction:rtl;margin-bottom:10px}
+.card-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{
+  font-size:11px;font-family:'JetBrains Mono',monospace;
+  padding:2px 8px;border-radius:4px;
+  background:rgba(99,179,237,0.08);
+  color:var(--accent);border:1px solid rgba(99,179,237,0.2);
+}
+.tag.green{background:rgba(104,211,145,0.08);color:var(--green);border-color:rgba(104,211,145,0.2)}
+.tag.purple{background:rgba(183,148,244,0.08);color:var(--purple);border-color:rgba(183,148,244,0.2)}
+.tag.orange{background:rgba(246,173,85,0.08);color:var(--accent3);border-color:rgba(246,173,85,0.2)}
+.level-badge{
+  font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;
+  display:inline-block;margin-bottom:12px;
+}
+.level-beginner{background:rgba(104,211,145,0.15);color:var(--green)}
+.level-intermediate{background:rgba(246,173,85,0.15);color:var(--accent3)}
+
+/* LESSON PAGE */
+.lesson-page{display:none;padding:40px 32px;max-width:860px;margin:0 auto}
+.lesson-page.active{display:block}
+.lesson-nav{
+  display:flex;align-items:center;gap:12px;margin-bottom:32px;
+}
+.back-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);font-size:13px;padding:7px 14px;
+  border-radius:6px;cursor:pointer;transition:all 0.2s;
+  font-family:'Sora',sans-serif;
+}
+.back-btn:hover{border-color:var(--accent);color:var(--accent)}
+.lesson-page h1{font-size:26px;font-weight:700;margin-bottom:6px}
+.lesson-page h1 .ar{font-size:16px;font-weight:300;color:var(--muted);direction:rtl;display:block;margin-top:4px}
+.lesson-meta{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+.lesson-body h2{
+  font-size:17px;font-weight:600;
+  color:var(--accent);margin:28px 0 12px;
+  font-family:'JetBrains Mono',monospace;
+}
+.lesson-body p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:14px}
+.lesson-body p.ar{direction:rtl;font-size:14px;color:rgba(226,232,240,0.7)}
+.concept-box{
+  background:rgba(99,179,237,0.06);
+  border:1px solid rgba(99,179,237,0.2);
+  border-left:3px solid var(--accent);
+  border-radius:0 8px 8px 0;
+  padding:16px 18px;margin:16px 0;
+}
+.concept-box p{margin:0;font-size:14px;color:var(--text)}
+.concept-box p.ar{direction:rtl;color:rgba(226,232,240,0.75);margin-top:6px;font-size:13px}
+.warning-box{
+  background:rgba(246,173,85,0.06);
+  border:1px solid rgba(246,173,85,0.2);
+  border-left:3px solid var(--accent3);
+  border-radius:0 8px 8px 0;
+  padding:16px 18px;margin:16px 0;
+}
+.warning-box p{margin:0;font-size:14px;color:var(--text)}
+.warning-box p.ar{direction:rtl;color:rgba(226,232,240,0.7);margin-top:6px;font-size:13px}
+
+/* CODE BLOCK */
+.code-block{
+  background:var(--code-bg);
+  border:1px solid rgba(99,179,237,0.15);
+  border-radius:10px;margin:16px 0;
+  overflow:hidden;
+}
+.code-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;
+  border-bottom:1px solid rgba(99,179,237,0.1);
+  background:rgba(255,255,255,0.02);
+}
+.code-label{font-size:11px;font-weight:500;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.copy-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);font-size:11px;padding:3px 10px;
+  border-radius:4px;cursor:pointer;font-family:'Sora',sans-serif;
+  transition:all 0.2s;
+}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.copy-btn.copied{border-color:var(--green);color:var(--green)}
+pre{padding:20px;overflow-x:auto;font-size:13px;line-height:1.7;font-family:'JetBrains Mono',monospace}
+.kw{color:#63b3ed}
+.fn{color:#4fd1c5}
+.str{color:#68d391}
+.cm{color:#4a5568;font-style:italic}
+.num{color:#f6ad55}
+.op{color:#fc8181}
+
+/* RESULT TABLE */
+.result-table{margin:12px 0;overflow-x:auto}
+.result-table table{
+  width:100%;border-collapse:collapse;
+  font-size:12px;font-family:'JetBrains Mono',monospace;
+}
+.result-table th{
+  background:rgba(99,179,237,0.1);
+  color:var(--accent);font-weight:500;
+  padding:8px 14px;text-align:left;
+  border-bottom:1px solid rgba(99,179,237,0.2);
+}
+.result-table td{
+  padding:7px 14px;color:var(--text);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.result-table tr:last-child td{border-bottom:none}
+.result-caption{font-size:11px;color:var(--muted);margin-top:6px;font-style:italic}
+
+/* INTERACTIVE SQL RUNNER */
+.sql-runner{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;margin:24px 0;overflow:hidden;
+}
+.runner-header{
+  padding:12px 16px;
+  background:rgba(255,255,255,0.02);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.runner-title{font-size:13px;font-weight:500;color:var(--accent)}
+.runner-title .ar{font-size:11px;color:var(--muted);direction:rtl}
+textarea.sql-input{
+  width:100%;background:var(--code-bg);
+  border:none;outline:none;resize:vertical;
+  color:var(--text);font-family:'JetBrains Mono',monospace;
+  font-size:13px;padding:16px;min-height:100px;
+  border-bottom:1px solid var(--border);
+}
+.runner-actions{
+  padding:10px 16px;display:flex;gap:8px;align-items:center;
+}
+.run-btn{
+  background:var(--accent);color:#0a0e1a;
+  font-size:13px;font-weight:600;
+  padding:8px 20px;border-radius:6px;
+  border:none;cursor:pointer;font-family:'Sora',sans-serif;
+  transition:all 0.2s;
+  display:flex;align-items:center;gap:6px;
+}
+.run-btn:hover{background:var(--accent2)}
+.run-btn::before{content:'▶';font-size:10px}
+.reset-btn{
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);font-size:12px;padding:7px 14px;
+  border-radius:6px;cursor:pointer;font-family:'Sora',sans-serif;
+  transition:all 0.2s;
+}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+.runner-output{padding:16px;min-height:60px;border-top:1px solid var(--border)}
+.output-table{width:100%;border-collapse:collapse;font-size:12px;font-family:'JetBrains Mono',monospace}
+.output-table th{
+  background:rgba(99,179,237,0.1);color:var(--accent);
+  padding:8px 12px;text-align:left;border-bottom:1px solid rgba(99,179,237,0.2);
+}
+.output-table td{padding:6px 12px;border-bottom:1px solid rgba(255,255,255,0.04);color:var(--text)}
+.output-error{color:var(--red);font-size:13px;font-family:'JetBrains Mono',monospace}
+.output-hint{color:var(--muted);font-size:12px;font-style:italic}
+
+/* NEXT LESSON */
+.lesson-footer{
+  margin-top:40px;padding-top:24px;
+  border-top:1px solid var(--border);
+  display:flex;gap:12px;flex-wrap:wrap;
+}
+.next-btn{
+  background:var(--accent);color:#0a0e1a;
+  font-size:13px;font-weight:600;
+  padding:10px 22px;border-radius:8px;
+  border:none;cursor:pointer;font-family:'Sora',sans-serif;
+  transition:all 0.2s;
+}
+.next-btn:hover{background:var(--accent2)}
+.prev-btn{
+  background:transparent;color:var(--muted);
+  font-size:13px;padding:10px 22px;border-radius:8px;
+  border:1px solid var(--border);cursor:pointer;font-family:'Sora',sans-serif;
+  transition:all 0.2s;
+}
+.prev-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* PRICING SECTION */
+.pricing{
+  padding:60px 32px;
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.pricing h2{font-size:24px;font-weight:700;margin-bottom:8px}
+.pricing h2 .ar{font-size:16px;font-weight:300;color:var(--muted);direction:rtl;display:block;margin-top:4px}
+.pricing-card{
+  background:var(--surface2);
+  border:1px solid var(--accent);
+  border-radius:16px;
+  padding:36px;max-width:380px;margin:32px auto 0;
+}
+.price{font-size:42px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.price span{font-size:18px;color:var(--muted)}
+.price-desc{font-size:13px;color:var(--muted);margin-top:6px}
+.price-features{list-style:none;margin:20px 0;text-align:left}
+.price-features li{
+  font-size:13px;color:var(--text);padding:8px 0;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;
+}
+.price-features li::before{content:'✓';color:var(--green);font-weight:700}
+.price-features li:last-child{border-bottom:none}
+.gumroad-btn{
+  display:block;width:100%;
+  background:var(--accent);color:#0a0e1a;
+  font-size:15px;font-weight:700;
+  padding:14px;border-radius:8px;
+  text-decoration:none;margin-top:20px;
+  transition:all 0.2s;
+}
+.gumroad-btn:hover{background:var(--accent2);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{
+  padding:32px;text-align:center;
+  color:var(--muted);font-size:12px;
+  border-top:1px solid var(--border);
+}
+.footer-logo{
+  font-family:'JetBrains Mono',monospace;
+  font-size:18px;font-weight:700;color:var(--accent);
+  margin-bottom:8px;
+}
+
+/* PROGRESS */
+.progress-bar{
+  height:3px;background:var(--surface2);
+  position:sticky;top:60px;z-index:99;
+}
+.progress-fill{height:100%;background:var(--accent);transition:width 0.3s;width:0%}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  nav{padding:0 16px}
+  .nav-links{display:none}
+  .hero{padding:48px 16px 36px}
+  .section{padding:36px 16px}
+  .stats{gap:24px;margin:0 16px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">SQL Mastery</div>
+  <div class="nav-links">
+    <a href="#" class="active" onclick="showHome();return false">Home</a>
+    <a href="#lessons" onclick="scrollToLessons();return false">Lessons</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <a href="#pricing" class="nav-cta">Get Access</a>
+</nav>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+  <section class="hero">
+    <div class="hero-badge">// 7 Core Lessons · Bilingual EN/AR</div>
+    <h1>
+      Master SQL for <span>Data Extraction</span>
+      <span class="ar">احترف استخراج البيانات بـ SQL</span>
+    </h1>
+    <p class="hero-desc">
+      From SELECT to CTEs — everything you need to query, filter, aggregate, and join data like a pro.
+      <span class="ar">من SELECT وحتى CTEs — كل اللي تحتاجه تستخرج البيانات احترافي</span>
+    </p>
+    <div class="hero-actions">
+      <a href="#lessons" class="btn-primary" onclick="scrollToLessons();return false">Start Learning</a>
+      <a href="#pricing" class="btn-secondary">Get Full Access</a>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Core Lessons<span class="ar">دروس أساسية</span></div></div>
+    <div class="stat"><div class="stat-num">30+</div><div class="stat-label">SQL Examples<span class="ar">مثال عملي</span></div></div>
+    <div class="stat"><div class="stat-num">EN/AR</div><div class="stat-label">Bilingual<span class="ar">ثنائي اللغة</span></div></div>
+    <div class="stat"><div class="stat-num">$5</div><div class="stat-label">One-time price<span class="ar">دفعة واحدة</span></div></div>
+  </div>
+
+  <section class="section" id="lessons">
+    <div class="section-header">
+      <h2>All Lessons</h2>
+      <p>Click any lesson to start reading.<span class="ar">اضغط على أي درس للبداية</span></p>
+    </div>
+    <div class="lessons-grid" id="lessonsGrid"></div>
+  </section>
+</div>
+
+<!-- LESSON PAGES -->
+<div id="lessonPages"></div>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <h2>Get Full Access <span class="ar">احصل على الوصول الكامل</span></h2>
+  <p style="color:var(--muted);font-size:14px;margin-top:8px">One-time purchase. Yours forever. / دفعة واحدة، ملكك للأبد.</p>
+  <div class="pricing-card">
+    <div class="price">$5 <span>one-time</span></div>
+    <div class="price-desc">Complete SQL Mastery Guide · دليل SQL الشامل</div>
+    <ul class="price-features">
+      <li>7 structured lessons (EN + AR)</li>
+      <li>30+ real SQL examples with results</li>
+      <li>Interactive SQL runner in every lesson</li>
+      <li>ORDER OF OPERATIONS cheat sheet</li>
+      <li>WHERE vs HAVING deep dive</li>
+      <li>JOINs, Subqueries & CTEs mastered</li>
+      <li>Logical conditions inside WHERE</li>
+    </ul>
+    <a href="https://gumroad.com" class="gumroad-btn">Buy on Gumroad — $5</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">&gt; SQL Mastery</div>
+  <p>Built for data enthusiasts. Arabic + English. &copy; 2025</p>
+</footer>
+
+<script>
+const lessons = [
+  {
+    id:1,
+    num:'01',
+    title:'Order of Operations',
+    titleAr:'ترتيب العمليات في SQL',
+    level:'beginner',
+    desc:'Understand how SQL executes your queries step by step.',
+    descAr:'كيف SQL يقرأ استعلامك؟ الترتيب الصحيح يغير كل شيء.',
+    tags:['SELECT','FROM','WHERE','ORDER BY'],
+    content:`
+<h2>// What is the Order of Operations?</h2>
+<p>SQL doesn't execute your query in the order you write it. It has a specific execution sequence that every data professional must know.</p>
+<p class="ar">SQL ما يقرأ الاستعلام بالترتيب اللي كتبته. عنده ترتيب تنفيذ محدد لازم تعرفه.</p>
+
+<div class="concept-box">
+<p><strong>Execution order:</strong> FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</p>
+<p class="ar">ترتيب التنفيذ: FROM أول شيء، بعدين WHERE، بعدين GROUP BY، بعدين HAVING، بعدين SELECT، بعدين ORDER BY، وأخيراً LIMIT</p>
+</div>
+
+<h2>// Basic Query Structure</h2>
+<p>Here's a complete query with all major clauses in the correct writing order:</p>
+<p class="ar">هذا استعلام كامل بكل الأوامر الأساسية:</p>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span>   department, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> employee_count, <span class="fn">AVG</span>(salary) <span class="kw">AS</span> avg_salary
+<span class="kw">FROM</span>     employees
+<span class="kw">WHERE</span>    status = <span class="str">'active'</span>
+<span class="kw">GROUP BY</span> department
+<span class="kw">HAVING</span>   <span class="fn">COUNT</span>(*) > <span class="num">5</span>
+<span class="kw">ORDER BY</span> avg_salary <span class="kw">DESC</span>
+<span class="kw">LIMIT</span>    <span class="num">10</span>;</pre>
+</div>
+
+<h2>// Why Does This Matter?</h2>
+<div class="warning-box">
+<p><strong>Common mistake:</strong> Using a SELECT alias in WHERE — it won't work because WHERE runs before SELECT!</p>
+<p class="ar">غلطة شائعة: تستخدم alias من SELECT داخل WHERE — ما يشتغل لأن WHERE يشتغل قبل SELECT!</p>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">WRONG ✗</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span> salary * <span class="num">1.2</span> <span class="kw">AS</span> new_salary
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> new_salary > <span class="num">5000</span>; <span class="cm">-- ✗ new_salary doesn't exist yet!</span></pre>
+</div>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">CORRECT ✓</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span> salary * <span class="num">1.2</span> <span class="kw">AS</span> new_salary
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> salary * <span class="num">1.2</span> > <span class="num">5000</span>; <span class="cm">-- ✓ use the expression directly</span></pre>
+</div>
+    `,
+    defaultQuery:`SELECT department, COUNT(*) AS employee_count
+FROM employees
+WHERE status = 'active'
+GROUP BY department
+ORDER BY employee_count DESC;`,
+    dbData: {
+      employees:[
+        {id:1,name:'Ali',department:'Engineering',status:'active',salary:7000},
+        {id:2,name:'Sara',department:'Engineering',status:'active',salary:6500},
+        {id:3,name:'Omar',department:'HR',status:'active',salary:4500},
+        {id:4,name:'Nour',department:'Engineering',status:'inactive',salary:5500},
+        {id:5,name:'Hana',department:'HR',status:'active',salary:4800},
+        {id:6,name:'Zaid',department:'Marketing',status:'active',salary:5200},
+      ]
+    }
+  },
+  {
+    id:2,
+    num:'02',
+    title:'WHERE vs HAVING',
+    titleAr:'الفرق بين WHERE و HAVING',
+    level:'beginner',
+    desc:'Two ways to filter — but they work at very different stages.',
+    descAr:'طريقتان للفلترة — لكن في مراحل مختلفة تماماً.',
+    tags:['WHERE','HAVING','Filter'],
+    content:`
+<h2>// The Core Difference</h2>
+<p><strong>WHERE</strong> filters individual rows <em>before</em> grouping. <strong>HAVING</strong> filters groups <em>after</em> aggregation.</p>
+<p class="ar"><strong>WHERE</strong> يفلتر الصفوف الفردية قبل التجميع. <strong>HAVING</strong> يفلتر المجموعات بعد التجميع.</p>
+
+<div class="concept-box">
+<p>Simple rule: If you're filtering on a <strong>raw column</strong> → use WHERE. If you're filtering on an <strong>aggregated result</strong> (SUM, COUNT, AVG) → use HAVING.</p>
+<p class="ar">قاعدة بسيطة: إذا تفلتر على عمود عادي → WHERE. إذا تفلتر على نتيجة تجميع (SUM, COUNT, AVG) → HAVING</p>
+</div>
+
+<h2>// WHERE Example</h2>
+<p>Filter rows before any grouping happens:</p>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — WHERE</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span> department, <span class="fn">AVG</span>(salary) <span class="kw">AS</span> avg_sal
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> status = <span class="str">'active'</span>   <span class="cm">-- filter rows FIRST</span>
+<span class="kw">GROUP BY</span> department;</pre>
+</div>
+
+<h2>// HAVING Example</h2>
+<p>Filter groups after aggregation:</p>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — HAVING</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span> department, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> total
+<span class="kw">FROM</span> employees
+<span class="kw">GROUP BY</span> department
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) > <span class="num">1</span>;  <span class="cm">-- filter GROUPS after counting</span></pre>
+</div>
+
+<h2>// Using Both Together</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — WHERE + HAVING</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span> department, <span class="fn">AVG</span>(salary) <span class="kw">AS</span> avg_sal
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> status = <span class="str">'active'</span>         <span class="cm">-- step 1: remove inactive</span>
+<span class="kw">GROUP BY</span> department
+<span class="kw">HAVING</span> <span class="fn">AVG</span>(salary) > <span class="num">5000</span>;    <span class="cm">-- step 2: keep high-salary depts</span></pre>
+</div>
+    `,
+    defaultQuery:`SELECT department, COUNT(*) AS total, AVG(salary) AS avg_salary
+FROM employees
+WHERE status = 'active'
+GROUP BY department
+HAVING COUNT(*) >= 2;`,
+    dbData: {
+      employees:[
+        {id:1,name:'Ali',department:'Engineering',status:'active',salary:7000},
+        {id:2,name:'Sara',department:'Engineering',status:'active',salary:6500},
+        {id:3,name:'Omar',department:'HR',status:'active',salary:4500},
+        {id:4,name:'Nour',department:'Engineering',status:'inactive',salary:5500},
+        {id:5,name:'Hana',department:'HR',status:'active',salary:4800},
+        {id:6,name:'Zaid',department:'Marketing',status:'active',salary:5200},
+      ]
+    }
+  },
+  {
+    id:3,
+    num:'03',
+    title:'Aggregations & GROUP BY',
+    titleAr:'التجميع والإحصاء',
+    level:'beginner',
+    desc:'Sum, count, average — the backbone of data analysis.',
+    descAr:'الجمع والعد والمتوسط — أساس تحليل البيانات.',
+    tags:['SUM','COUNT','AVG','GROUP BY'],
+    content:`
+<h2>// What are Aggregations?</h2>
+<p>Aggregation functions collapse multiple rows into a single result. The main ones are COUNT, SUM, AVG, MIN, and MAX.</p>
+<p class="ar">دوال التجميع تحوّل صفوف متعددة لنتيجة واحدة. الأساسية: COUNT، SUM، AVG، MIN، MAX.</p>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — All Aggregations</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span>
+  <span class="fn">COUNT</span>(*) <span class="kw">AS</span> total_employees,   <span class="cm">-- count all rows</span>
+  <span class="fn">COUNT</span>(salary) <span class="kw">AS</span> has_salary,   <span class="cm">-- count non-NULL salaries</span>
+  <span class="fn">SUM</span>(salary) <span class="kw">AS</span> total_payroll,
+  <span class="fn">AVG</span>(salary) <span class="kw">AS</span> avg_salary,
+  <span class="fn">MIN</span>(salary) <span class="kw">AS</span> lowest,
+  <span class="fn">MAX</span>(salary) <span class="kw">AS</span> highest
+<span class="kw">FROM</span> employees;</pre>
+</div>
+
+<h2>// GROUP BY — Split Before Aggregating</h2>
+<p>GROUP BY divides rows into groups first, then applies the aggregation to each group separately.</p>
+<p class="ar">GROUP BY يقسم الصفوف لمجموعات أولاً، ثم يطبق التجميع على كل مجموعة بشكل منفصل.</p>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — GROUP BY</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span>
+  department,
+  <span class="fn">COUNT</span>(*) <span class="kw">AS</span> headcount,
+  <span class="fn">SUM</span>(salary) <span class="kw">AS</span> total_cost,
+  <span class="fn">ROUND</span>(<span class="fn">AVG</span>(salary), <span class="num">2</span>) <span class="kw">AS</span> avg_salary
+<span class="kw">FROM</span> employees
+<span class="kw">GROUP BY</span> department
+<span class="kw">ORDER BY</span> total_cost <span class="kw">DESC</span>;</pre>
+</div>
+
+<div class="warning-box">
+<p><strong>Rule:</strong> Every column in SELECT that is NOT inside an aggregation function MUST be in GROUP BY.</p>
+<p class="ar">قاعدة: كل عمود في SELECT اللي مو داخل دالة تجميع، لازم يكون في GROUP BY.</p>
+</div>
+    `,
+    defaultQuery:`SELECT department, COUNT(*) AS headcount, SUM(salary) AS total_cost, AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department
+ORDER BY avg_salary DESC;`,
+    dbData: {
+      employees:[
+        {id:1,name:'Ali',department:'Engineering',status:'active',salary:7000},
+        {id:2,name:'Sara',department:'Engineering',status:'active',salary:6500},
+        {id:3,name:'Omar',department:'HR',status:'active',salary:4500},
+        {id:4,name:'Nour',department:'Engineering',status:'inactive',salary:5500},
+        {id:5,name:'Hana',department:'HR',status:'active',salary:4800},
+        {id:6,name:'Zaid',department:'Marketing',status:'active',salary:5200},
+      ]
+    }
+  },
+  {
+    id:4,
+    num:'04',
+    title:'Logical Conditions in WHERE',
+    titleAr:'الشروط المنطقية داخل WHERE',
+    level:'beginner',
+    desc:'AND, OR, NOT, IN, BETWEEN, LIKE — filter exactly what you need.',
+    descAr:'AND، OR، NOT، IN، BETWEEN، LIKE — فلتر بدقة متناهية.',
+    tags:['AND','OR','IN','LIKE','BETWEEN'],
+    content:`
+<h2>// Combining Conditions</h2>
+<p>Use AND, OR, and NOT to combine multiple filter conditions. Use parentheses to control priority.</p>
+<p class="ar">استخدم AND و OR و NOT تجمع شروط متعددة. استخدم الأقواس تتحكم بالأولوية.</p>
+
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — AND / OR</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="cm">-- AND: both conditions must be true</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> department = <span class="str">'Engineering'</span> <span class="op">AND</span> salary > <span class="num">6000</span>;
+
+<span class="cm">-- OR: at least one condition must be true</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> department = <span class="str">'HR'</span> <span class="op">OR</span> department = <span class="str">'Marketing'</span>;
+
+<span class="cm">-- Parentheses control order (important!)</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> status = <span class="str">'active'</span> <span class="op">AND</span> (salary > <span class="num">6000</span> <span class="op">OR</span> department = <span class="str">'HR'</span>);</pre>
+</div>
+
+<h2>// IN — Match Multiple Values</h2>
+<p>IN is cleaner than writing multiple OR conditions:</p>
+<p class="ar">IN أنظف من كتابة OR متعدد:</p>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — IN</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="cm">-- Instead of: WHERE dept = 'HR' OR dept = 'Marketing'</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> department <span class="kw">IN</span> (<span class="str">'HR'</span>, <span class="str">'Marketing'</span>);
+
+<span class="cm">-- NOT IN — exclude these values</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> department <span class="kw">NOT IN</span> (<span class="str">'Engineering'</span>);</pre>
+</div>
+
+<h2>// BETWEEN and LIKE</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — BETWEEN & LIKE</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="cm">-- BETWEEN is inclusive on both ends</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> salary <span class="kw">BETWEEN</span> <span class="num">5000</span> <span class="kw">AND</span> <span class="num">7000</span>;
+
+<span class="cm">-- LIKE: % = any characters, _ = one character</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'S%'</span>;    <span class="cm">-- names starting with S</span>
+
+<span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'%a%'</span>;   <span class="cm">-- names containing 'a'</span></pre>
+</div>
+
+<div class="concept-box">
+<p><strong>NULL handling:</strong> Use IS NULL / IS NOT NULL — never use = NULL</p>
+<p class="ar">للتعامل مع القيم الفارغة: استخدم IS NULL / IS NOT NULL — لا تستخدم = NULL أبداً</p>
+</div>
+    `,
+    defaultQuery:`SELECT name, department, salary
+FROM employees
+WHERE status = 'active' AND salary BETWEEN 4000 AND 7000
+ORDER BY salary DESC;`,
+    dbData: {
+      employees:[
+        {id:1,name:'Ali',department:'Engineering',status:'active',salary:7000},
+        {id:2,name:'Sara',department:'Engineering',status:'active',salary:6500},
+        {id:3,name:'Omar',department:'HR',status:'active',salary:4500},
+        {id:4,name:'Nour',department:'Engineering',status:'inactive',salary:5500},
+        {id:5,name:'Hana',department:'HR',status:'active',salary:4800},
+        {id:6,name:'Zaid',department:'Marketing',status:'active',salary:5200},
+      ]
+    }
+  },
+  {
+    id:5,
+    num:'05',
+    title:'JOINs & UNION',
+    titleAr:'الربط بين الجداول',
+    level:'intermediate',
+    desc:'INNER, LEFT, RIGHT, FULL — combine data from multiple tables.',
+    descAr:'اربط جداول مختلفة: INNER، LEFT، RIGHT، FULL.',
+    tags:['INNER JOIN','LEFT JOIN','UNION'],
+    content:`
+<h2>// The Different Types of JOIN</h2>
+<p class="ar">أنواع JOIN المختلفة تعطيك نتائج مختلفة بناءً على طريقة المطابقة:</p>
+
+<div class="concept-box">
+<p><strong>INNER JOIN</strong> → only matching rows in BOTH tables<br>
+<strong>LEFT JOIN</strong> → all rows from left table + matches from right (NULL if no match)<br>
+<strong>RIGHT JOIN</strong> → all rows from right table + matches from left<br>
+<strong>FULL OUTER JOIN</strong> → all rows from both tables</p>
+<p class="ar"><strong>INNER:</strong> الصفوف المتطابقة فقط في كلا الجدولين | <strong>LEFT:</strong> كل صفوف الجدول الأيسر + المطابقات | <strong>FULL:</strong> كل صفوف الجدولين</p>
+</div>
+
+<h2>// INNER JOIN</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — INNER JOIN</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span>
+  e.name,
+  e.salary,
+  d.dept_name,
+  d.location
+<span class="kw">FROM</span> employees e
+<span class="kw">INNER JOIN</span> departments d <span class="kw">ON</span> e.department = d.dept_name;
+<span class="cm">-- Only employees who have a matching department</span></pre>
+</div>
+
+<h2>// LEFT JOIN</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — LEFT JOIN</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span>
+  e.name,
+  d.location
+<span class="kw">FROM</span> employees e
+<span class="kw">LEFT JOIN</span> departments d <span class="kw">ON</span> e.department = d.dept_name;
+<span class="cm">-- All employees, even without a matching dept (NULL)</span></pre>
+</div>
+
+<h2>// UNION — Stack Results Vertically</h2>
+<p>UNION combines results of two queries (same columns). UNION ALL keeps duplicates.</p>
+<p class="ar">UNION يدمج نتائج استعلامين عمودياً. UNION ALL يحتفظ بالمكرر.</p>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — UNION</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span> name, <span class="str">'Employee'</span> <span class="kw">AS</span> type <span class="kw">FROM</span> employees
+<span class="kw">UNION</span>
+<span class="kw">SELECT</span> manager_name, <span class="str">'Manager'</span> <span class="kw">AS</span> type <span class="kw">FROM</span> departments;</pre>
+</div>
+    `,
+    defaultQuery:`SELECT e.name, e.salary, d.location
+FROM employees e
+LEFT JOIN departments d ON e.department = d.dept_name
+ORDER BY e.salary DESC;`,
+    dbData: {
+      employees:[
+        {id:1,name:'Ali',department:'Engineering',status:'active',salary:7000},
+        {id:2,name:'Sara',department:'Engineering',status:'active',salary:6500},
+        {id:3,name:'Omar',department:'HR',status:'active',salary:4500},
+        {id:5,name:'Hana',department:'HR',status:'active',salary:4800},
+        {id:6,name:'Zaid',department:'Marketing',status:'active',salary:5200},
+        {id:7,name:'Lina',department:'Finance',status:'active',salary:5800},
+      ],
+      departments:[
+        {dept_name:'Engineering',location:'Baghdad',manager_name:'Ahmed'},
+        {dept_name:'HR',location:'Basra',manager_name:'Fatima'},
+        {dept_name:'Marketing',location:'Baghdad',manager_name:'Khalid'},
+      ]
+    }
+  },
+  {
+    id:6,
+    num:'06',
+    title:'Subqueries',
+    titleAr:'الاستعلامات الفرعية',
+    level:'intermediate',
+    desc:'Nest a query inside another query for powerful filtering.',
+    descAr:'استعلام داخل استعلام — قوة هائلة للفلترة المتقدمة.',
+    tags:['Subquery','IN','EXISTS','Correlated'],
+    content:`
+<h2>// What is a Subquery?</h2>
+<p>A subquery is a SELECT statement inside another SQL statement. It runs first and its result is used by the outer query.</p>
+<p class="ar">الاستعلام الفرعي هو SELECT داخل SQL آخر. يشتغل أول وناتجه يستخدمه الاستعلام الخارجي.</p>
+
+<h2>// Subquery in WHERE</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — Subquery in WHERE</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="cm">-- Find employees earning above average</span>
+<span class="kw">SELECT</span> name, salary
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> salary > (
+  <span class="kw">SELECT</span> <span class="fn">AVG</span>(salary) <span class="kw">FROM</span> employees
+);
+<span class="cm">-- Inner query runs first → returns one number → outer query uses it</span></pre>
+</div>
+
+<h2>// Subquery with IN</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — Subquery with IN</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="cm">-- Find employees in departments located in 'Baghdad'</span>
+<span class="kw">SELECT</span> name, department
+<span class="kw">FROM</span> employees
+<span class="kw">WHERE</span> department <span class="kw">IN</span> (
+  <span class="kw">SELECT</span> dept_name
+  <span class="kw">FROM</span> departments
+  <span class="kw">WHERE</span> location = <span class="str">'Baghdad'</span>
+);</pre>
+</div>
+
+<h2>// Subquery in SELECT (Scalar)</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — Scalar Subquery</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">SELECT</span>
+  name,
+  salary,
+  salary - (<span class="kw">SELECT</span> <span class="fn">AVG</span>(salary) <span class="kw">FROM</span> employees) <span class="kw">AS</span> diff_from_avg
+<span class="kw">FROM</span> employees
+<span class="kw">ORDER BY</span> diff_from_avg <span class="kw">DESC</span>;</pre>
+</div>
+    `,
+    defaultQuery:`SELECT name, salary,
+  salary - (SELECT AVG(salary) FROM employees) AS diff_from_avg
+FROM employees
+ORDER BY diff_from_avg DESC;`,
+    dbData: {
+      employees:[
+        {id:1,name:'Ali',department:'Engineering',status:'active',salary:7000},
+        {id:2,name:'Sara',department:'Engineering',status:'active',salary:6500},
+        {id:3,name:'Omar',department:'HR',status:'active',salary:4500},
+        {id:4,name:'Nour',department:'Engineering',status:'active',salary:5500},
+        {id:5,name:'Hana',department:'HR',status:'active',salary:4800},
+        {id:6,name:'Zaid',department:'Marketing',status:'active',salary:5200},
+      ],
+      departments:[
+        {dept_name:'Engineering',location:'Baghdad'},
+        {dept_name:'HR',location:'Basra'},
+        {dept_name:'Marketing',location:'Baghdad'},
+      ]
+    }
+  },
+  {
+    id:7,
+    num:'07',
+    title:'CTEs (Common Table Expressions)',
+    titleAr:'التعبيرات الجدولية المشتركة',
+    level:'intermediate',
+    desc:'Write cleaner, reusable query blocks with WITH.',
+    descAr:'اكتب استعلامات أنظف وقابلة للإعادة باستخدام WITH.',
+    tags:['CTE','WITH','Multiple CTEs'],
+    content:`
+<h2>// What is a CTE?</h2>
+<p>A CTE (WITH clause) creates a named temporary result set that you can reference in your main query. Think of it as a named subquery — but cleaner and reusable.</p>
+<p class="ar">الـ CTE ينشئ نتيجة مؤقتة لها اسم تقدر تستخدمها في الاستعلام الرئيسي. مثل الـ Subquery لكن أنظف وأسهل للقراءة.</p>
+
+<h2>// Basic CTE Syntax</h2>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — Basic CTE</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">WITH</span> high_earners <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> name, salary, department
+  <span class="kw">FROM</span> employees
+  <span class="kw">WHERE</span> salary > <span class="num">5000</span>
+)
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> high_earners
+<span class="kw">WHERE</span> department = <span class="str">'Engineering'</span>;</pre>
+</div>
+
+<h2>// Multiple CTEs</h2>
+<p>Chain multiple CTEs with commas — each can reference previous ones:</p>
+<p class="ar">اربط عدة CTEs بفاصلة — كل واحد يقدر يستخدم السابق:</p>
+<div class="code-block">
+<div class="code-header"><span class="code-label">SQL — Multiple CTEs</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+<pre><span class="kw">WITH</span>
+  dept_stats <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> department, <span class="fn">AVG</span>(salary) <span class="kw">AS</span> avg_sal, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> headcount
+    <span class="kw">FROM</span> employees
+    <span class="kw">GROUP BY</span> department
+  ),
+  big_depts <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> * <span class="kw">FROM</span> dept_stats
+    <span class="kw">WHERE</span> headcount >= <span class="num">2</span>
+  )
+<span class="kw">SELECT</span> department, avg_sal, headcount
+<span class="kw">FROM</span> big_depts
+<span class="kw">ORDER BY</span> avg_sal <span class="kw">DESC</span>;</pre>
+</div>
+
+<div class="concept-box">
+<p><strong>CTE vs Subquery:</strong> Use CTEs when you need to reference the same subquery multiple times, or when the query is getting complex and hard to read.</p>
+<p class="ar">متى تستخدم CTE بدل Subquery؟ لما تحتاج نفس الاستعلام الفرعي أكثر من مرة، أو لما الاستعلام يصير معقد.</p>
+</div>
+    `,
+    defaultQuery:`WITH dept_stats AS (
+  SELECT department, AVG(salary) AS avg_sal, COUNT(*) AS headcount
+  FROM employees
+  GROUP BY department
+)
+SELECT department, ROUND(avg_sal, 0) AS avg_salary, headcount
+FROM dept_stats
+ORDER BY avg_sal DESC;`,
+    dbData: {
+      employees:[
+        {id:1,name:'Ali',department:'Engineering',status:'active',salary:7000},
+        {id:2,name:'Sara',department:'Engineering',status:'active',salary:6500},
+        {id:3,name:'Omar',department:'HR',status:'active',salary:4500},
+        {id:4,name:'Nour',department:'Engineering',status:'active',salary:5500},
+        {id:5,name:'Hana',department:'HR',status:'active',salary:4800},
+        {id:6,name:'Zaid',department:'Marketing',status:'active',salary:5200},
+      ]
+    }
+  }
+];
+
+function renderHome(){
+  const grid=document.getElementById('lessonsGrid');
+  grid.innerHTML=lessons.map(l=>`
+    <a class="lesson-card" onclick="showLesson(${l.id});return false" href="#">
+      <div class="card-num">LESSON ${l.num}</div>
+      <span class="level-badge level-${l.level}">${l.level}</span>
+      <div class="card-title">${l.title}</div>
+      <div class="card-title-ar">${l.titleAr}</div>
+      <div class="card-desc">${l.desc}</div>
+      <div class="card-tags">${l.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </a>
+  `).join('');
+}
+
+function showHome(){
+  document.getElementById('homePage').style.display='block';
+  document.querySelectorAll('.lesson-page').forEach(p=>p.style.display='none');
+  window.scrollTo(0,0);
+  document.getElementById('progressFill').style.width='0%';
+}
+
+function scrollToLessons(){
+  document.getElementById('lessons').scrollIntoView({behavior:'smooth'});
+}
+
+function showLesson(id){
+  const l=lessons.find(x=>x.id===id);
+  if(!l)return;
+  document.getElementById('homePage').style.display='none';
+  
+  let page=document.getElementById('lessonPage'+id);
+  if(!page){
+    page=document.createElement('div');
+    page.className='lesson-page';
+    page.id='lessonPage'+id;
+    page.innerHTML=`
+      <div class="lesson-nav">
+        <button class="back-btn" onclick="showHome()">← All Lessons</button>
+        <span style="font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace">LESSON ${l.num} / 07</span>
+      </div>
+      <h1>${l.title} <span class="ar">${l.titleAr}</span></h1>
+      <div class="lesson-meta">
+        <span class="level-badge level-${l.level}">${l.level}</span>
+        ${l.tags.map(t=>`<span class="tag">${t}</span>`).join('')}
+      </div>
+      <div class="lesson-body">${l.content}</div>
+      
+      <div class="sql-runner">
+        <div class="runner-header">
+          <div class="runner-title">Interactive SQL Runner <span class="ar">جرب الكود مباشرة</span></div>
+        </div>
+        <textarea class="sql-input" id="sqlInput${id}">${l.defaultQuery}</textarea>
+        <div class="runner-actions">
+          <button class="run-btn" onclick="runQuery(${id})">Run Query</button>
+          <button class="reset-btn" onclick="resetQuery(${id})">Reset</button>
+          <span style="font-size:11px;color:var(--muted);margin-left:8px">Simulated engine — educational use</span>
+        </div>
+        <div class="runner-output" id="output${id}"><span class="output-hint">Press "Run Query" to see results</span></div>
+      </div>
+      
+      <div class="lesson-footer">
+        ${id>1?`<button class="prev-btn" onclick="showLesson(${id-1})">← Previous</button>`:''}
+        ${id<lessons.length?`<button class="next-btn" onclick="showLesson(${id+1})">Next Lesson →</button>`:'<a href="#pricing" class="next-btn" onclick="document.getElementById(\'homePage\').style.display=\'block\';return true">Get Full Access</a>'}
+      </div>
+    `;
+    document.getElementById('lessonPages').appendChild(page);
+  }
+  
+  document.querySelectorAll('.lesson-page').forEach(p=>p.style.display='none');
+  page.style.display='block';
+  window.scrollTo(0,0);
+  const pct=Math.round((id/lessons.length)*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+}
+
+function copyCode(btn){
+  const pre=btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(()=>{
+    btn.textContent='Copied!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied')},1500);
+  });
+}
+
+function resetQuery(id){
+  const l=lessons.find(x=>x.id===id);
+  document.getElementById('sqlInput'+id).value=l.defaultQuery;
+  document.getElementById('output'+id).innerHTML='<span class="output-hint">Press "Run Query" to see results</span>';
+}
+
+function runQuery(lessonId){
+  const sql=document.getElementById('sqlInput'+lessonId).value.trim();
+  const l=lessons.find(x=>x.id===lessonId);
+  const out=document.getElementById('output'+lessonId);
+  
+  try{
+    const result=executeSQL(sql,l.dbData);
+    if(result.error){out.innerHTML=`<span class="output-error">Error: ${result.error}</span>`;return;}
+    if(!result.rows||result.rows.length===0){out.innerHTML='<span class="output-hint">Query ran — 0 rows returned</span>';return;}
+    
+    const cols=Object.keys(result.rows[0]);
+    const thead=`<tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>`;
+    const tbody=result.rows.map(r=>`<tr>${cols.map(c=>`<td>${r[c]===null||r[c]===undefined?'NULL':r[c]}</td>`).join('')}</tr>`).join('');
+    out.innerHTML=`<table class="output-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table>
+    <div style="font-size:11px;color:var(--muted);margin-top:8px">${result.rows.length} row(s) returned</div>`;
+  }catch(e){
+    out.innerHTML=`<span class="output-error">Error: ${e.message}</span>`;
+  }
+}
+
+function executeSQL(sql,db){
+  const clean=sql.replace(/\s+/g,' ').trim();
+  const upper=clean.toUpperCase();
+  
+  if(!upper.startsWith('SELECT'))return{error:'Only SELECT queries supported'};
+  
+  try{
+    let rows=null;
+    let tableName=null;
+    
+    const fromMatch=clean.match(/FROM\s+(\w+)\s*(?:(?:AS\s+)?(\w+))?/i);
+    if(!fromMatch)return{error:'No FROM clause found'};
+    tableName=fromMatch[1];
+    const alias=fromMatch[2]||tableName;
+    
+    if(!db[tableName])return{error:`Table '${tableName}' not found`};
+    rows=db[tableName].map(r=>({...r}));
+    
+    const joinMatch=clean.match(/(INNER\s+JOIN|LEFT\s+JOIN|RIGHT\s+JOIN|JOIN)\s+(\w+)\s+(?:AS\s+\w+\s+)?ON\s+(\S+)\s*=\s*(\S+)/i);
+    if(joinMatch){
+      const joinType=joinMatch[1].toUpperCase();
+      const joinTable=joinMatch[2];
+      const leftKey=joinMatch[3].replace(/\w+\./,'');
+      const rightKey=joinMatch[4].replace(/\w+\./,'');
+      
+      if(!db[joinTable])return{error:`Table '${joinTable}' not found`};
+      const rightRows=db[joinTable];
+      
+      const joined=[];
+      for(const lr of rows){
+        const match=rightRows.find(rr=>String(rr[rightKey])===String(lr[leftKey]));
+        if(match){
+          joined.push({...lr,...match});
+        }else if(joinType.includes('LEFT')||!joinType.includes('INNER')){
+          const nulled={};
+          Object.keys(rightRows[0]||{}).forEach(k=>nulled[k]=null);
+          joined.push({...lr,...nulled});
+        }
+      }
+      rows=joined;
+    }
+    
+    const whereMatch=clean.match(/WHERE\s+(.+?)(?:\s+GROUP BY|\s+HAVING|\s+ORDER BY|\s+LIMIT|$)/i);
+    if(whereMatch){
+      const cond=whereMatch[1];
+      rows=rows.filter(r=>evalWhere(cond,r));
+    }
+    
+    const groupMatch=clean.match(/GROUP BY\s+(.+?)(?:\s+HAVING|\s+ORDER BY|\s+LIMIT|$)/i);
+    if(groupMatch){
+      const groupCols=groupMatch[1].split(',').map(s=>s.trim());
+      const groups={};
+      for(const r of rows){
+        const key=groupCols.map(c=>r[c]).join('|');
+        if(!groups[key])groups[key]=[];
+        groups[key].push(r);
+      }
+      
+      const selectPart=getSelectPart(clean);
+      const aggRows=Object.values(groups).map(g=>{
+        const result={};
+        const selectItems=parseSelectItems(selectPart);
+        for(const item of selectItems){
+          const agg=item.match(/(\w+)\((\*|\w+)\)\s*(?:AS\s+(\w+))?/i);
+          if(agg){
+            const fn=agg[1].toUpperCase();
+            const col=agg[2];
+            const alias2=agg[3]||`${fn}(${col})`;
+            if(fn==='COUNT')result[alias2]=g.length;
+            else if(fn==='SUM')result[alias2]=g.reduce((s,r)=>s+(Number(r[col])||0),0);
+            else if(fn==='AVG'){const avg=g.reduce((s,r)=>s+(Number(r[col])||0),0)/g.length;result[alias2]=Math.round(avg*100)/100;}
+            else if(fn==='MAX')result[alias2]=Math.max(...g.map(r=>Number(r[col])));
+            else if(fn==='MIN')result[alias2]=Math.min(...g.map(r=>Number(r[col])));
+            else if(fn==='ROUND'){
+              const innerMatch=col.match(/(\w+)\((\w+)\)/i);
+              if(innerMatch){
+                const innerFn=innerMatch[1].toUpperCase();
+                const innerCol=innerMatch[2];
+                let val=0;
+                if(innerFn==='AVG')val=g.reduce((s,r)=>s+(Number(r[innerCol])||0),0)/g.length;
+                const precMatch=item.match(/ROUND\s*\([^,]+,\s*(\d+)/i);
+                const prec=precMatch?parseInt(precMatch[1]):0;
+                result[alias2]=Math.round(val*Math.pow(10,prec))/Math.pow(10,prec);
+              }
+            }
+          }else{
+            const plain=item.replace(/\s+AS\s+\w+/i,'').trim();
+            const aliasM=item.match(/\s+AS\s+(\w+)/i);
+            const colAlias=aliasM?aliasM[1]:plain;
+            result[colAlias]=g[0][plain]!==undefined?g[0][plain]:g[0][item];
+          }
+        }
+        return result;
+      });
+      rows=aggRows;
+    }else{
+      const selectPart=getSelectPart(clean);
+      if(selectPart.trim()!=='*'){
+        rows=rows.map(r=>{
+          const out2={};
+          const items=parseSelectItems(selectPart);
+          for(const item of items){
+            const aliasM=item.match(/(.+?)\s+AS\s+(\w+)/i);
+            if(aliasM){
+              const expr=aliasM[1].trim();
+              const al=aliasM[2];
+              const scalarSub=expr.match(/\(\s*SELECT\s+\w+\((\w+)\)\s+FROM\s+(\w+)\s*\)/i);
+              if(scalarSub){
+                const fn=expr.match(/(\w+)\(/i)?.[1]?.toUpperCase();
+                const scCol=scalarSub[1];
+                const scTable=scalarSub[2];
+                const scRows=db[scTable]||[];
+                let scVal=0;
+                if(fn==='AVG')scVal=scRows.reduce((s,x)=>s+(Number(x[scCol])||0),0)/scRows.length;
+                else if(fn==='SUM')scVal=scRows.reduce((s,x)=>s+(Number(x[scCol])||0),0);
+                const baseMatch=expr.match(/^(\w+)\s*[-+*/]\s*\(/i);
+                if(baseMatch){
+                  const op2=expr.match(/\w+\s*([-+*/])\s*\(/)?.[1];
+                  const baseCol=baseMatch[1];
+                  if(op2==='-')out2[al]=Math.round((r[baseCol]-scVal)*100)/100;
+                  else if(op2==='+')out2[al]=Math.round((r[baseCol]+scVal)*100)/100;
+                  else out2[al]=Math.round((r[baseCol]-scVal)*100)/100;
+                }else out2[al]=scVal;
+              }else{
+                const mulMatch=expr.match(/(\w+)\s*\*\s*([\d.]+)/);
+                if(mulMatch)out2[al]=Math.round(r[mulMatch[1]]*parseFloat(mulMatch[2])*100)/100;
+                else out2[al]=r[expr]!==undefined?r[expr]:expr.replace(/'/g,'');
+              }
+            }else{
+              const col=item.trim();
+              if(col==='*')Object.assign(out2,r);
+              else out2[col]=r[col];
+            }
+          }
+          return out2;
+        });
+      }
+    }
+    
+    const havingMatch=clean.match(/HAVING\s+(.+?)(?:\s+ORDER BY|\s+LIMIT|$)/i);
+    if(havingMatch){
+      rows=rows.filter(r=>evalWhere(havingMatch[1],r));
+    }
+    
+    const orderMatch=clean.match(/ORDER BY\s+(.+?)(?:\s+LIMIT|$)/i);
+    if(orderMatch){
+      const orderParts=orderMatch[1].split(',').map(s=>s.trim());
+      rows=[...rows].sort((a,b)=>{
+        for(const p of orderParts){
+          const desc=p.toUpperCase().includes('DESC');
+          const col=p.replace(/\s+(ASC|DESC)/i,'').trim();
+          const av=a[col],bv=b[col];
+          if(av===bv)continue;
+          const cmp=typeof av==='number'&&typeof bv==='number'?av-bv:String(av).localeCompare(String(bv));
+          return desc?-cmp:cmp;
+        }
+        return 0;
+      });
+    }
+    
+    const limitMatch=clean.match(/LIMIT\s+(\d+)/i);
+    if(limitMatch)rows=rows.slice(0,parseInt(limitMatch[1]));
+    
+    return{rows};
+  }catch(e){return{error:e.message};}
+}
+
+function getSelectPart(sql){
+  const m=sql.match(/SELECT\s+(.+?)\s+FROM/i);
+  return m?m[1]:'*';
+}
+
+function parseSelectItems(selectStr){
+  if(selectStr.trim()==='*')return['*'];
+  const items=[];
+  let depth=0,current='';
+  for(const ch of selectStr){
+    if(ch==='(')depth++;
+    else if(ch===')')depth--;
+    if(ch===','&&depth===0){items.push(current.trim());current='';}
+    else current+=ch;
+  }
+  if(current.trim())items.push(current.trim());
+  return items;
+}
+
+function evalWhere(cond,row){
+  let c=cond.trim();
+  
+  const betweenM=c.match(/(\w+)\s+BETWEEN\s+([\d.]+)\s+AND\s+([\d.]+)/i);
+  if(betweenM){
+    const v=Number(row[betweenM[1]]);
+    return v>=Number(betweenM[2])&&v<=Number(betweenM[3]);
+  }
+  
+  const inM=c.match(/(\w+)\s+(NOT\s+)?IN\s*\((.+?)\)/i);
+  if(inM){
+    const col=row[inM[1]];
+    const vals=inM[3].split(',').map(s=>s.trim().replace(/'/g,''));
+    const included=vals.includes(String(col));
+    return inM[2]?!included:included;
+  }
+  
+  const likeM=c.match(/(\w+)\s+LIKE\s+'([^']+)'/i);
+  if(likeM){
+    const val=String(row[likeM[1]]||'');
+    const pat=likeM[2].replace(/%/g,'.*').replace(/_/g,'.');
+    return new RegExp('^'+pat+'$','i').test(val);
+  }
+  
+  const nullM=c.match(/(\w+)\s+IS\s+(NOT\s+)?NULL/i);
+  if(nullM){
+    const v=row[nullM[1]];
+    const isNull=v===null||v===undefined||v==='';
+    return nullM[2]?!isNull:isNull;
+  }
+  
+  if(c.toUpperCase().includes(' AND ')){
+    const parts=splitOuter(c,' AND ');
+    if(parts.length>1)return parts.every(p=>evalWhere(p,row));
+  }
+  if(c.toUpperCase().includes(' OR ')){
+    const parts=splitOuter(c,' OR ');
+    if(parts.length>1)return parts.some(p=>evalWhere(p,row));
+  }
+  
+  const compM=c.match(/(\w+)\s*(>=|<=|!=|<>|>|<|=)\s*('([^']*)'|([\d.]+)|(\w+))/);
+  if(compM){
+    const col=compM[1];
+    const op=compM[2];
+    const rawVal=compM[4]!==undefined?compM[4]:compM[5]!==undefined?Number(compM[5]):(row[compM[6]]||compM[6]);
+    const lv=row[col];
+    const rv=typeof rawVal==='number'?rawVal:(isNaN(rawVal)?rawVal:Number(rawVal));
+    if(op==='=')return String(lv)===String(rv);
+    if(op==='>') return Number(lv)>Number(rv);
+    if(op==='<') return Number(lv)<Number(rv);
+    if(op==='>=')return Number(lv)>=Number(rv);
+    if(op==='<=')return Number(lv)<=Number(rv);
+    if(op==='!='||op==='<>')return String(lv)!==String(rv);
+  }
+  return true;
+}
+
+function splitOuter(str,sep){
+  const parts=[];let depth=0,current='';
+  const up=str.toUpperCase();
+  for(let i=0;i<str.length;i++){
+    if(str[i]==='(')depth++;
+    else if(str[i]===')')depth--;
+    if(depth===0&&up.slice(i,i+sep.length)===sep.toUpperCase()){
+      parts.push(current.trim());current='';i+=sep.length-1;
+    }else current+=str[i];
+  }
+  if(current.trim())parts.push(current.trim());
+  return parts;
+}
+
+renderHome();
+</script>
+</body>
+</html>
